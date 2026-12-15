@@ -1,18 +1,15 @@
 "use client";
 
 import React from "react";
-import { Folder, Mail } from "lucide-react";
+import { Folder } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
+import { WhatsAppIcon } from "./Icons";
 
 const BASE_PATH =
   process.env.NEXT_PUBLIC_BASE_PATH ??
   (process.env.NODE_ENV === "production" ? "/portfolio" : "");
 
-export default function Hero({
-  onContactClick,
-}: {
-  onContactClick: () => void;
-}) {
+export default function Hero() {
   return (
     <section
       id="home"
@@ -76,14 +73,15 @@ export default function Hero({
               <span>View My Work</span>
             </a>
 
-            <button
-              type="button"
-              onClick={onContactClick}
-              className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-slate-300 bg-white px-6 py-3 text-[14.5px] font-semibold text-[#1B263B] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1D76D2]/50 hover:bg-[#F5F9FF] hover:shadow-sm active:scale-[0.98]"
+            <a
+              href={PROFILE.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2.5 rounded-full border border-slate-300 bg-white px-6 py-3 text-[14.5px] font-semibold text-[#1B263B] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#25D366]/60 hover:bg-[#F3FDF7] hover:shadow-sm active:scale-[0.98]"
             >
-              <Mail className="h-4 w-4 text-slate-600 transition-colors group-hover:text-[#1D76D2]" />
+              <WhatsAppIcon className="h-4 w-4 text-[#1FAD52] transition-transform duration-200 group-hover:scale-110" />
               <span>Get In Touch</span>
-            </button>
+            </a>
           </div>
         </div>
 

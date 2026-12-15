@@ -13,11 +13,7 @@ const NAV_LINKS = [
   { label: "Contact", href: "#contact", id: "contact" },
 ];
 
-export default function Navbar({
-  onConnectClick,
-}: {
-  onConnectClick: () => void;
-}) {
+export default function Navbar() {
   const [activeId, setActiveId] = useState("home");
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -84,14 +80,15 @@ export default function Navbar({
             );
           })}
 
-          <button
-            type="button"
-            onClick={onConnectClick}
-            className="group ml-2 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0E2448] px-5 py-2.5 text-[14px] font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#16366B] hover:shadow-md active:scale-[0.98]"
+          <a
+            href={PROFILE.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group ml-2 inline-flex items-center gap-2 rounded-full bg-[#0E2448] px-5 py-2.5 text-[14px] font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#16366B] hover:shadow-md active:scale-[0.98]"
           >
             <span>Let&apos;s Connect</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </button>
+          </a>
         </nav>
 
         <button
@@ -125,17 +122,16 @@ export default function Navbar({
                 {link.label}
               </a>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onConnectClick();
-              }}
+            <a
+              href={PROFILE.whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileOpen(false)}
               className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#0E2448] px-5 py-2.5 text-[14px] font-semibold text-white"
             >
               <span>Let&apos;s Connect</span>
               <ArrowRight className="h-4 w-4" />
-            </button>
+            </a>
           </div>
         </div>
       )}

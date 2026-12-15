@@ -40,6 +40,9 @@ export const PROFILE = {
     "I'm a BSIT 7th-semester student at Bahria University (3.55 CGPA), currently working on my Final Year Project in DeepFake Detection and building meaningful AI and web solutions.",
   github: "https://github.com/syedareebkareem",
   linkedin: "https://www.linkedin.com",
+  whatsappNumber: "03215725113",
+  whatsappUrl:
+    "https://wa.me/923215725113?text=Hi%20Syed%20Areeb%20Kareem%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect!",
   education: {
     degree: "B.S. in Information Technology (BSIT 7A)",
     school: "Bahria University • 7th Semester",

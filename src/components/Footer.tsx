@@ -1,13 +1,8 @@
 import React from "react";
-import { Mail } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
-import { GitHubIcon, LinkedInIcon } from "./Icons";
+import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from "./Icons";
 
-export default function Footer({
-  onEmailClick,
-}: {
-  onEmailClick: () => void;
-}) {
+export default function Footer() {
   return (
     <footer className="border-t border-slate-200/80 bg-white">
       <div className="mx-auto flex max-w-[1140px] flex-col items-center justify-between gap-4 px-5 py-6 sm:flex-row sm:px-8">
@@ -34,14 +29,16 @@ export default function Footer({
           >
             <LinkedInIcon className="h-5 w-5" />
           </a>
-          <button
-            type="button"
-            onClick={onEmailClick}
-            aria-label="Email"
-            className="cursor-pointer transition-colors hover:text-[#1D76D2]"
+          <a
+            href={PROFILE.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`WhatsApp ${PROFILE.whatsappNumber}`}
+            title={`Chat on WhatsApp (${PROFILE.whatsappNumber})`}
+            className="transition-colors hover:text-[#16A34A]"
           >
-            <Mail className="h-5 w-5" />
-          </button>
+            <WhatsAppIcon className="h-5 w-5" />
+          </a>
         </div>
       </div>
     </footer>

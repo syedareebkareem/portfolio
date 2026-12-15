@@ -1,14 +1,12 @@
 "use client";
 
 import React from "react";
-import { ArrowRight, Mail } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { PROFILE } from "@/data/portfolio";
+import { WhatsAppIcon } from "./Icons";
 import ScrollReveal from "./ScrollReveal";
 
-export default function ContactBanner({
-  onSendMessage,
-}: {
-  onSendMessage: () => void;
-}) {
+export default function ContactBanner() {
   return (
     <section
       id="contact"
@@ -28,27 +26,29 @@ export default function ContactBanner({
 
           <div className="relative z-10 flex items-center gap-4 sm:gap-5">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/12 ring-1 ring-white/15 transition-transform duration-300 group-hover:scale-105">
-              <Mail className="h-5 w-5 text-white" />
+              <WhatsAppIcon className="h-5 w-5 text-[#4ADE80]" />
             </div>
             <div>
               <h2 className="text-[20px] font-bold tracking-tight text-white sm:text-[22px]">
                 Let&apos;s Work Together
               </h2>
               <p className="mt-0.5 text-[13.5px] text-blue-100/85 sm:text-[14.5px]">
-                Feel free to reach out for collaborations, projects, or just a
-                friendly hello!
+                Message me directly on WhatsApp for collaborations, projects, or
+                just a friendly hello!
               </p>
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={onSendMessage}
-            className="relative z-10 inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full bg-white px-6 py-3 text-[14px] font-semibold text-[#112240] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-md active:scale-[0.98]"
+          <a
+            href={PROFILE.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="relative z-10 inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-[14px] font-semibold text-[#112240] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-50 hover:shadow-md active:scale-[0.98]"
           >
-            <span>Send Message</span>
+            <WhatsAppIcon className="h-4 w-4 text-[#16A34A]" />
+            <span>Message on WhatsApp</span>
             <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </button>
+          </a>
         </div>
       </ScrollReveal>
     </section>
