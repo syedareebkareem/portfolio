@@ -1,0 +1,53 @@
+"use client";
+
+import React from "react";
+import { ArrowRight, Mail } from "lucide-react";
+
+export default function ContactBanner({
+  onSendMessage,
+}: {
+  onSendMessage: () => void;
+}) {
+  return (
+    <section
+      id="contact"
+      className="mx-auto max-w-[1140px] scroll-mt-24 px-5 pt-4 pb-10 sm:px-8"
+    >
+      <div className="navy-card-gradient relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-2xl px-7 py-7 shadow-lg shadow-[#0B1F44]/15 sm:flex-row sm:items-center sm:px-9 sm:py-8">
+        {/* Decorative translucent sheen */}
+        <div
+          className="pointer-events-none absolute -top-12 right-1/4 h-44 w-72 -rotate-12 rounded-full bg-white/[0.04]"
+          aria-hidden="true"
+        />
+        <div
+          className="pointer-events-none absolute -right-12 -bottom-16 h-52 w-52 rounded-full bg-[#2E78E0]/15"
+          aria-hidden="true"
+        />
+
+        <div className="relative z-10 flex items-center gap-4 sm:gap-5">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white/12 ring-1 ring-white/15">
+            <Mail className="h-5 w-5 text-white" />
+          </div>
+          <div>
+            <h2 className="text-[20px] font-bold tracking-tight text-white sm:text-[22px]">
+              Let&apos;s Work Together
+            </h2>
+            <p className="mt-0.5 text-[13.5px] text-blue-100/85 sm:text-[14.5px]">
+              Feel free to reach out for collaborations, projects, or just a
+              friendly hello!
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={onSendMessage}
+          className="relative z-10 inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full bg-white px-6 py-3 text-[14px] font-semibold text-[#112240] shadow-sm transition-all hover:bg-blue-50 active:scale-[0.98]"
+        >
+          <span>Send Message</span>
+          <ArrowRight className="h-4 w-4" />
+        </button>
+      </div>
+    </section>
+  );
+}

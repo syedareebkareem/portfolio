@@ -1,0 +1,264 @@
+import React from "react";
+
+export function BrandLogo({ className = "h-7 w-8" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 40 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        d="M4 27L12.5 5H16.8L22.5 20.5H18.2L14.6 10.2L8.4 27H4Z"
+        fill="#1E73D8"
+      />
+      <path d="M9.5 19.5H19L17.8 22.8H8.3L9.5 19.5Z" fill="#1E73D8" />
+      <path d="M22.5 5H26.6V23.4H36V27H22.5V5Z" fill="#1558B0" />
+    </svg>
+  );
+}
+
+export function ProjectBannerIcon({
+  type,
+}: {
+  type: "shield" | "laptop" | "chart";
+}) {
+  if (type === "shield") {
+    return (
+      <svg
+        viewBox="0 0 64 64"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-14 w-14"
+        aria-hidden="true"
+      >
+        <path
+          d="M32 10L14 17.5V31C14 42.8 21.7 52.8 32 56C42.3 52.8 50 42.8 50 31V17.5L32 10Z"
+          stroke="#7CB8FF"
+          strokeWidth="2.6"
+          strokeLinejoin="round"
+          fill="rgba(124, 184, 255, 0.12)"
+        />
+        <path d="M28.5 26.5L38.5 32.5L28.5 38.5V26.5Z" fill="#99CAFF" />
+      </svg>
+    );
+  }
+
+  if (type === "laptop") {
+    return (
+      <svg
+        viewBox="0 0 72 56"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-14 w-16"
+        aria-hidden="true"
+      >
+        <rect
+          x="12"
+          y="10"
+          width="48"
+          height="30"
+          rx="3.5"
+          stroke="#7CB8FF"
+          strokeWidth="2.6"
+          fill="rgba(124, 184, 255, 0.10)"
+        />
+        <path
+          d="M6 43H66L62 47H10L6 43Z"
+          fill="#7CB8FF"
+          fillOpacity="0.85"
+        />
+        <path
+          d="M28 21L23 25L28 29M44 21L49 25L44 29M38.5 19.5L33.5 30.5"
+          stroke="#A8D3FF"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 64 56"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="h-14 w-14"
+      aria-hidden="true"
+    >
+      <rect x="13" y="31" width="8.5" height="15" rx="2.5" fill="#4E9AF5" />
+      <rect x="27.5" y="21" width="8.5" height="25" rx="2.5" fill="#6BB0FF" />
+      <rect x="42" y="11" width="8.5" height="35" rx="2.5" fill="#90C6FF" />
+    </svg>
+  );
+}
+
+export function SkillBrandIcon({
+  iconKey,
+}: {
+  iconKey:
+    | "python"
+    | "pytorch"
+    | "tensorflow"
+    | "cpp"
+    | "opencv"
+    | "numpy"
+    | "pandas"
+    | "sql";
+}) {
+  switch (iconKey) {
+    case "python":
+      return (
+        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
+          <path
+            d="M15.9 4C10.9 4 11.2 6.2 11.2 6.2V8.6H16.1V9.4H9.3C9.3 9.4 6 9 6 14C6 19 8.9 18.8 8.9 18.8H10.7V16.4C10.7 16.4 10.6 13.5 13.6 13.5H18.4C18.4 13.5 21.1 13.5 21.1 10.9V6.6C21.1 6.6 21.5 4 15.9 4ZM13.3 5.5C13.8 5.5 14.2 5.9 14.2 6.4C14.2 6.9 13.8 7.3 13.3 7.3C12.8 7.3 12.4 6.9 12.4 6.4C12.4 5.9 12.8 5.5 13.3 5.5Z"
+            fill="#3776AB"
+          />
+          <path
+            d="M16.1 28C21.1 28 20.8 25.8 20.8 25.8V23.4H15.9V22.6H22.7C22.7 22.6 26 23 26 18C26 13 23.1 13.2 23.1 13.2H21.3V15.6C21.3 15.6 21.4 18.5 18.4 18.5H13.6C13.6 18.5 10.9 18.5 10.9 21.1V25.4C10.9 25.4 10.5 28 16.1 28ZM18.7 26.5C18.2 26.5 17.8 26.1 17.8 25.6C17.8 25.1 18.2 24.7 18.7 24.7C19.2 24.7 19.6 25.1 19.6 25.6C19.6 26.1 19.2 26.5 18.7 26.5Z"
+            fill="#FFD43B"
+          />
+        </svg>
+      );
+    case "pytorch":
+      return (
+        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
+          <path
+            d="M21.8 10.4L19.7 12.5C21.9 14.7 21.9 18.3 19.7 20.5C17.5 22.7 13.9 22.7 11.7 20.5C9.5 18.3 9.5 14.7 11.7 12.5L15.7 8.5V4.3L9.6 10.4C6.2 13.8 6.2 19.3 9.6 22.7C13 26.1 18.5 26.1 21.9 22.7C25.3 19.3 25.3 13.8 21.8 10.4Z"
+            fill="#EE4C2C"
+          />
+          <circle cx="19.1" cy="8.1" r="1.6" fill="#EE4C2C" />
+        </svg>
+      );
+    case "tensorflow":
+      return (
+        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
+          <path
+            d="M16.6 5L26 10.4V15.5L20.3 12.2V14.7L23.1 16.3V20.5L20.3 18.9V25.5L16.6 27.6V5Z"
+            fill="#FF6F00"
+          />
+          <path
+            d="M15.4 5L6 10.4V15.5L11.7 12.2V25.5L15.4 27.6V5Z"
+            fill="#FFA800"
+          />
+        </svg>
+      );
+    case "cpp":
+      return (
+        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
+          <path
+            d="M16 4L26.5 10V22L16 28L5.5 22V10L16 4Z"
+            fill="#00599C"
+          />
+          <path
+            d="M16 4L26.5 10V22L16 28V4Z"
+            fill="#004482"
+            fillOpacity="0.45"
+          />
+          <path
+            d="M16.2 19.6C14.2 19.6 12.6 18 12.6 16C12.6 14 14.2 12.4 16.2 12.4C17.6 12.4 18.8 13.2 19.4 14.3L17.4 15.4C17.1 14.9 16.7 14.6 16.2 14.6C15.3 14.6 14.7 15.2 14.7 16C14.7 16.8 15.3 17.4 16.2 17.4C16.7 17.4 17.1 17.1 17.4 16.6L19.4 17.7C18.8 18.8 17.6 19.6 16.2 19.6Z"
+            fill="white"
+          />
+          <path
+            d="M21 15.3H22.2V14.1H23V15.3H24.2V16.1H23V17.3H22.2V16.1H21V15.3ZM24.9 15.3H26.1V14.1H26.9V15.3H28.1V16.1H26.9V17.3H26.1V16.1H24.9V15.3Z"
+            fill="white"
+          />
+        </svg>
+      );
+    case "opencv":
+      return (
+        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
+          <circle
+            cx="16"
+            cy="10.3"
+            r="4.3"
+            stroke="#FF3D2E"
+            strokeWidth="2.6"
+            fill="none"
+            strokeDasharray="20 8"
+            strokeDashoffset="3"
+          />
+          <circle
+            cx="10.4"
+            cy="20.4"
+            r="4.3"
+            stroke="#22C55E"
+            strokeWidth="2.6"
+            fill="none"
+            strokeDasharray="20 8"
+            strokeDashoffset="-3"
+          />
+          <circle
+            cx="21.6"
+            cy="20.4"
+            r="4.3"
+            stroke="#2563EB"
+            strokeWidth="2.6"
+            fill="none"
+            strokeDasharray="20 8"
+            strokeDashoffset="14"
+          />
+        </svg>
+      );
+    case "numpy":
+      return (
+        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
+          <path d="M16 4.5L26 9.8L16 15.1L6 9.8L16 4.5Z" fill="#4DABCF" />
+          <path d="M6 9.8L16 15.1V27.5L6 22.2V9.8Z" fill="#4D77CF" />
+          <path d="M26 9.8L16 15.1V27.5L26 22.2V9.8Z" fill="#3B5BA9" />
+          <path
+            d="M9 14.5V21.5L11.2 22.7V17.7L13.5 23.9L15.3 24.8V17.8L13.1 16.6V21.2L10.8 15.4L9 14.5Z"
+            fill="white"
+          />
+        </svg>
+      );
+    case "pandas":
+      return (
+        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
+          <rect x="9" y="6" width="3" height="9" rx="1" fill="#150458" />
+          <rect x="9" y="21" width="3" height="5" rx="1" fill="#150458" />
+          <rect x="9" y="16.5" width="3" height="3" rx="1" fill="#FFCA00" />
+          <rect x="14.5" y="11" width="3" height="15" rx="1" fill="#150458" />
+          <rect x="20" y="6" width="3" height="5" rx="1" fill="#150458" />
+          <rect x="20" y="17" width="3" height="9" rx="1" fill="#150458" />
+          <rect x="20" y="12.5" width="3" height="3" rx="1" fill="#E70488" />
+        </svg>
+      );
+    case "sql":
+      return (
+        <svg viewBox="0 0 32 32" className="h-7 w-7" aria-hidden="true">
+          <ellipse cx="16" cy="8.5" rx="8.5" ry="3.2" fill="#2575E8" />
+          <path
+            d="M7.5 11.2V15.4C7.5 17.2 11.3 18.6 16 18.6C20.7 18.6 24.5 17.2 24.5 15.4V11.2C22.6 12.6 19.5 13.4 16 13.4C12.5 13.4 9.4 12.6 7.5 11.2Z"
+            fill="#1D62C8"
+          />
+          <path
+            d="M7.5 17.6V22.4C7.5 24.2 11.3 25.6 16 25.6C20.7 25.6 24.5 24.2 24.5 22.4V17.6C22.6 19 19.5 19.8 16 19.8C12.5 19.8 9.4 19 7.5 17.6Z"
+            fill="#154D9E"
+          />
+        </svg>
+      );
+  }
+}
+
+export function GitHubIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+      />
+    </svg>
+  );
+}
+
+export function LinkedInIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
+    </svg>
+  );
+}
