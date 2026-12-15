@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, Copy, Send, X } from "lucide-react";
+import { Check, ExternalLink, Send, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProjectsSection from "@/components/ProjectsSection";
@@ -13,22 +13,11 @@ import { PROFILE } from "@/data/portfolio";
 export default function HomePage() {
   const [contactOpen, setContactOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [formState, setFormState] = useState({
     name: "",
     email: "",
     message: "",
   });
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Fallback ignored if clipboard blocked
-    }
-  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,16 +52,16 @@ export default function HomePage() {
           onClick={() => setContactOpen(false)}
         >
           <div
-            className="w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="animate-modal-in w-full max-w-md overflow-hidden rounded-2xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="navy-card-gradient flex items-center justify-between px-6 py-5 text-white">
               <div>
                 <h3 id="contact-modal-title" className="text-lg font-bold">
-                  Get In Touch
+                  Connect with {PROFILE.name}
                 </h3>
                 <p className="text-xs text-blue-100/80">
-                  Direct email or send a quick note below
+                  Send a quick note or reach out via GitHub
                 </p>
               </div>
               <button
@@ -88,25 +77,17 @@ export default function HomePage() {
             <div className="p-6">
               <div className="mb-5 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5">
                 <span className="text-sm font-medium text-slate-700">
-                  {PROFILE.email}
+                  github.com/syedareebkareem
                 </span>
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-[#1D76D2] shadow-xs ring-1 ring-slate-200 hover:bg-blue-50"
+                <a
+                  href={PROFILE.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-white px-2.5 py-1 text-xs font-semibold text-[#1D76D2] shadow-xs ring-1 ring-slate-200 hover:bg-blue-50"
                 >
-                  {copied ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-emerald-600" />
-                      <span className="text-emerald-700">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
+                  <span>Visit</span>
+                  <ExternalLink className="h-3 w-3" />
+                </a>
               </div>
 
               {submitted ? (
@@ -115,10 +96,11 @@ export default function HomePage() {
                     <Check className="h-6 w-6" />
                   </div>
                   <p className="mt-3 font-bold text-[#131D30]">
-                    Message ready!
+                    Message sent!
                   </p>
                   <p className="mt-1 text-sm text-slate-500">
-                    Thanks for reaching out — Alex will get back to you soon.
+                    Thanks for reaching out — Syed Areeb Kareem will get back to
+                    you soon.
                   </p>
                 </div>
               ) : (
@@ -138,7 +120,7 @@ export default function HomePage() {
                       onChange={(e) =>
                         setFormState((s) => ({ ...s, name: e.target.value }))
                       }
-                      placeholder="Jane Doe"
+                      placeholder="Your Name"
                       className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[#1D76D2]"
                     />
                   </div>
@@ -157,7 +139,7 @@ export default function HomePage() {
                       onChange={(e) =>
                         setFormState((s) => ({ ...s, email: e.target.value }))
                       }
-                      placeholder="jane@example.com"
+                      placeholder="you@example.com"
                       className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[#1D76D2]"
                     />
                   </div>
@@ -176,7 +158,7 @@ export default function HomePage() {
                       onChange={(e) =>
                         setFormState((s) => ({ ...s, message: e.target.value }))
                       }
-                      placeholder="Hi Alex, I'd love to connect about..."
+                      placeholder="Hi Areeb, I'd love to connect about..."
                       className="w-full resize-none rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[#1D76D2]"
                     />
                   </div>

@@ -1,20 +1,29 @@
 import React from "react";
 
-export function BrandLogo({ className = "h-7 w-8" }: { className?: string }) {
+export function BrandLogo({ className = "h-7 w-10" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 40 32"
+      viewBox="0 0 54 32"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
+      {/* S */}
       <path
-        d="M4 27L12.5 5H16.8L22.5 20.5H18.2L14.6 10.2L8.4 27H4Z"
+        d="M14.5 9.2C14.5 7.2 12.6 6 10.1 6C7.5 6 5.6 7.3 5.6 9.3C5.6 11.4 7.4 12.2 10.3 12.9C13.6 13.7 15.8 14.9 15.8 18.2C15.8 21.5 13.1 23.4 9.7 23.4C6.3 23.4 4.1 21.6 3.7 18.8H7.2C7.6 19.9 8.5 20.5 9.8 20.5C11.4 20.5 12.3 19.7 12.3 18.5C12.3 17.2 11.2 16.6 8.5 15.9C5.1 15.1 2.2 13.8 2.2 9.6C2.2 5.9 5.5 3.2 10 3.2C14.3 3.2 17.3 5.4 17.8 9.2H14.5Z"
         fill="#1E73D8"
       />
-      <path d="M9.5 19.5H19L17.8 22.8H8.3L9.5 19.5Z" fill="#1E73D8" />
-      <path d="M22.5 5H26.6V23.4H36V27H22.5V5Z" fill="#1558B0" />
+      {/* A */}
+      <path
+        d="M18.2 23.2L24.5 3.5H28.5L34.8 23.2H31L29.6 18.6H23.4L22 23.2H18.2ZM24.3 15.6H28.7L26.5 8.1L24.3 15.6Z"
+        fill="#1966C4"
+      />
+      {/* K */}
+      <path
+        d="M37 3.5H40.6V12.5L47.5 3.5H52L44.2 13.1L52.4 23.2H47.7L40.6 14.1V23.2H37V3.5Z"
+        fill="#124E9E"
+      />
     </svg>
   );
 }
@@ -22,7 +31,7 @@ export function BrandLogo({ className = "h-7 w-8" }: { className?: string }) {
 export function ProjectBannerIcon({
   type,
 }: {
-  type: "shield" | "laptop" | "chart";
+  type: "shield" | "crochet" | "laptop";
 }) {
   if (type === "shield") {
     return (
@@ -45,34 +54,34 @@ export function ProjectBannerIcon({
     );
   }
 
-  if (type === "laptop") {
+  if (type === "crochet") {
     return (
       <svg
-        viewBox="0 0 72 56"
+        viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="h-14 w-16"
+        className="h-14 w-14"
         aria-hidden="true"
       >
-        <rect
-          x="12"
-          y="10"
-          width="48"
-          height="30"
-          rx="3.5"
+        {/* Yarn ball + crochet hook icon for Girah */}
+        <circle
+          cx="30"
+          cy="34"
+          r="16"
           stroke="#7CB8FF"
           strokeWidth="2.6"
-          fill="rgba(124, 184, 255, 0.10)"
+          fill="rgba(124, 184, 255, 0.12)"
         />
         <path
-          d="M6 43H66L62 47H10L6 43Z"
-          fill="#7CB8FF"
-          fillOpacity="0.85"
+          d="M17.5 26.5C24 23.5 34.5 25.5 42.5 32.5M15.5 35.5C23 32.5 34 35.5 41.5 43M23 20C28 28 29 39 24.5 48.5"
+          stroke="#99CAFF"
+          strokeWidth="2.2"
+          strokeLinecap="round"
         />
         <path
-          d="M28 21L23 25L28 29M44 21L49 25L44 29M38.5 19.5L33.5 30.5"
+          d="M41 21L52 10M52 10C53.5 8.5 55.5 10.2 54.2 12.2L51.5 14"
           stroke="#A8D3FF"
-          strokeWidth="2.4"
+          strokeWidth="2.6"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
@@ -82,15 +91,30 @@ export function ProjectBannerIcon({
 
   return (
     <svg
-      viewBox="0 0 64 56"
+      viewBox="0 0 72 56"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className="h-14 w-14"
+      className="h-14 w-16"
       aria-hidden="true"
     >
-      <rect x="13" y="31" width="8.5" height="15" rx="2.5" fill="#4E9AF5" />
-      <rect x="27.5" y="21" width="8.5" height="25" rx="2.5" fill="#6BB0FF" />
-      <rect x="42" y="11" width="8.5" height="35" rx="2.5" fill="#90C6FF" />
+      <rect
+        x="12"
+        y="10"
+        width="48"
+        height="30"
+        rx="3.5"
+        stroke="#7CB8FF"
+        strokeWidth="2.6"
+        fill="rgba(124, 184, 255, 0.10)"
+      />
+      <path d="M6 43H66L62 47H10L6 43Z" fill="#7CB8FF" fillOpacity="0.85" />
+      <path
+        d="M28 21L23 25L28 29M44 21L49 25L44 29M38.5 19.5L33.5 30.5"
+        stroke="#A8D3FF"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }

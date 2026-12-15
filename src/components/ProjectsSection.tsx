@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { ArrowRight, ExternalLink, X, CheckCircle2 } from "lucide-react";
 import { PROJECTS, ProjectItem } from "@/data/portfolio";
 import { ProjectBannerIcon } from "./Icons";
+import ScrollReveal from "./ScrollReveal";
 
 export default function ProjectsSection() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(
@@ -17,7 +18,7 @@ export default function ProjectsSection() {
       className="mx-auto max-w-[1140px] px-5 pt-12 pb-10 sm:px-8"
     >
       {/* Header row */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <ScrollReveal className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <div className="flex items-center gap-2.5 text-[13.5px] font-semibold text-[#1D76D2]">
             <span className="inline-block h-[2px] w-5 rounded-full bg-[#1D76D2]" />
@@ -31,68 +32,76 @@ export default function ProjectsSection() {
         <button
           type="button"
           onClick={() => setShowAllModal(true)}
-          className="inline-flex cursor-pointer items-center gap-1.5 text-[14.5px] font-semibold text-[#1D76D2] transition-colors hover:text-[#124E96]"
+          className="group inline-flex cursor-pointer items-center gap-1.5 text-[14.5px] font-semibold text-[#1D76D2] transition-colors hover:text-[#124E96]"
         >
           <span>View All Projects</span>
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
         </button>
-      </div>
+      </ScrollReveal>
 
       {/* 3-card grid */}
       <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-3">
-        {PROJECTS.map((project) => (
-          <article
+        {PROJECTS.map((project, index) => (
+          <ScrollReveal
             key={project.id}
-            className="card-shadow hover:card-shadow-hover group flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-all duration-200 hover:-translate-y-0.5"
+            delay={index * 110}
+            className="flex"
           >
-            {/* Deep navy decorative header */}
-            <div className="navy-card-gradient relative flex h-[132px] items-center justify-center overflow-hidden">
-              <div
-                className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 rotate-12 rounded-3xl bg-white/[0.04]"
-                aria-hidden="true"
-              />
-              <div
-                className="pointer-events-none absolute -bottom-16 -left-8 h-40 w-56 -rotate-12 rounded-full bg-[#3A84E8]/10"
-                aria-hidden="true"
-              />
-              <div className="relative z-10 transition-transform duration-200 group-hover:scale-105">
-                <ProjectBannerIcon type={project.icon} />
-              </div>
-            </div>
-
-            {/* Card body */}
-            <div className="flex flex-1 flex-col p-6">
-              <h3 className="text-[19px] font-bold tracking-[-0.01em] text-[#131D30]">
-                {project.title}
-              </h3>
-
-              <p className="mt-2 flex-1 text-[14px] leading-[1.6] text-[#4E5B71]">
-                {project.description}
-              </p>
-
-              <div className="mt-4 flex flex-wrap gap-1.5">
-                {project.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full bg-[#EBF3FD] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#2B68B0]"
-                  >
-                    {tag}
+            <article className="card-shadow hover:card-shadow-hover group flex w-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white transition-all duration-300 hover:-translate-y-1.5 hover:border-[#1D76D2]/30">
+              {/* Deep navy decorative header */}
+              <div className="navy-card-gradient relative flex h-[132px] items-center justify-center overflow-hidden">
+                <div
+                  className="pointer-events-none absolute -top-10 -right-10 h-44 w-44 rotate-12 rounded-3xl bg-white/[0.04] transition-transform duration-500 group-hover:rotate-45"
+                  aria-hidden="true"
+                />
+                <div
+                  className="pointer-events-none absolute -bottom-16 -left-8 h-40 w-56 -rotate-12 rounded-full bg-[#3A84E8]/10 transition-transform duration-500 group-hover:scale-110"
+                  aria-hidden="true"
+                />
+                {project.badge && (
+                  <span className="absolute top-3 right-3 rounded-full bg-white/12 px-2.5 py-0.5 text-[10.5px] font-semibold tracking-wide text-blue-100 ring-1 ring-white/15 backdrop-blur-xs">
+                    {project.badge}
                   </span>
-                ))}
+                )}
+                <div className="relative z-10 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110">
+                  <ProjectBannerIcon type={project.icon} />
+                </div>
               </div>
 
-              <div className="mt-5 pt-1">
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(project)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 text-[13.5px] font-semibold text-[#1D76D2] transition-colors hover:text-[#114A8E]"
-                >
-                  <span>View Project</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-                </button>
+              {/* Card body */}
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="text-[19px] font-bold tracking-[-0.01em] text-[#131D30] transition-colors group-hover:text-[#1D76D2]">
+                  {project.title}
+                </h3>
+
+                <p className="mt-2 flex-1 text-[14px] leading-[1.6] text-[#4E5B71]">
+                  {project.description}
+                </p>
+
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-[#EBF3FD] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#2B68B0]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="mt-5 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(project)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 text-[13.5px] font-semibold text-[#1D76D2] transition-colors hover:text-[#114A8E]"
+                  >
+                    <span>View Project</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                  </button>
+                </div>
               </div>
-            </div>
-          </article>
+            </article>
+          </ScrollReveal>
         ))}
       </div>
 
@@ -106,7 +115,7 @@ export default function ProjectsSection() {
           onClick={() => setSelectedProject(null)}
         >
           <div
-            className="w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="animate-modal-in w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="navy-card-gradient relative flex items-center justify-between px-6 py-5 text-white">
@@ -114,7 +123,7 @@ export default function ProjectsSection() {
                 <ProjectBannerIcon type={selectedProject.icon} />
                 <div>
                   <p className="text-xs font-semibold tracking-wider text-blue-200 uppercase">
-                    Featured Project
+                    {selectedProject.badge ?? "Featured Project"}
                   </p>
                   <h3
                     id="project-modal-title"
@@ -195,7 +204,7 @@ export default function ProjectsSection() {
           onClick={() => setShowAllModal(false)}
         >
           <div
-            className="w-full max-w-xl rounded-2xl bg-white p-6 shadow-2xl"
+            className="animate-modal-in w-full max-w-xl rounded-2xl bg-white p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
@@ -229,10 +238,17 @@ export default function ProjectsSection() {
                     setShowAllModal(false);
                     setSelectedProject(project);
                   }}
-                  className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-slate-200/80 p-4 text-left transition-colors hover:border-[#1D76D2]/40 hover:bg-[#F5F9FF]"
+                  className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-slate-200/80 p-4 text-left transition-all hover:-translate-y-0.5 hover:border-[#1D76D2]/40 hover:bg-[#F5F9FF]"
                 >
                   <div>
-                    <p className="font-bold text-[#131D30]">{project.title}</p>
+                    <div className="flex items-center gap-2">
+                      <p className="font-bold text-[#131D30]">{project.title}</p>
+                      {project.badge && (
+                        <span className="rounded-full bg-[#EBF3FD] px-2 py-0.5 text-[11px] font-semibold text-[#1D76D2]">
+                          {project.badge}
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-0.5 text-sm text-slate-600">
                       {project.description}
                     </p>

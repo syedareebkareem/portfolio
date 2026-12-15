@@ -18,51 +18,70 @@ export default function Hero({
       id="home"
       className="relative overflow-hidden border-b border-slate-200/70 bg-gradient-to-b from-[#F4F8FE] via-[#F7FAFF] to-[#FFFFFF]"
     >
-      {/* Subtle decorative radial blobs matching mockup */}
+      {/* Subtle animated ambient radial blobs */}
       <div
-        className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-[#D9E8FC]/55 blur-3xl"
+        className="animate-ambient-pulse pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-[#D9E8FC]/55 blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute -right-12 -bottom-16 h-64 w-64 rounded-full bg-[#CFE2FC]/65 blur-2xl"
+        className="animate-ambient-pulse pointer-events-none absolute -right-12 -bottom-16 h-64 w-64 rounded-full bg-[#CFE2FC]/65 blur-2xl"
+        style={{ animationDelay: "1.8s" }}
         aria-hidden="true"
       />
 
       <div className="mx-auto grid max-w-[1140px] grid-cols-1 items-center gap-10 px-5 pt-10 pb-0 sm:px-8 md:grid-cols-12 md:pt-12">
-        {/* Left copy column */}
+        {/* Left copy column with staggered entrance */}
         <div className="pb-6 md:col-span-7 md:pb-14">
-          <div className="inline-flex items-center rounded-full bg-[#E5EFFC] px-4 py-1.5 text-[13.5px] font-semibold text-[#2A5CA6]">
-            {PROFILE.badge}
+          <div
+            className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-[#E5EFFC] px-4 py-1.5 text-[13px] font-semibold text-[#2A5CA6] sm:text-[13.5px]"
+            style={{ animationDelay: "40ms" }}
+          >
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#1D76D2]" />
+            <span>{PROFILE.badge}</span>
           </div>
 
-          <h1 className="mt-5 text-[40px] leading-[1.12] font-extrabold tracking-[-0.025em] text-[#111B2E] sm:text-[52px] lg:text-[56px]">
+          <h1
+            className="animate-fade-up mt-5 text-[36px] leading-[1.12] font-extrabold tracking-[-0.025em] text-[#111B2E] sm:text-[46px] lg:text-[50px]"
+            style={{ animationDelay: "120ms" }}
+          >
             Hi, I&apos;m{" "}
-            <span className="text-[#1D76D2]">{PROFILE.name}</span>
+            <span className="bg-gradient-to-r from-[#1D76D2] to-[#2B8AF0] bg-clip-text text-transparent">
+              {PROFILE.name}
+            </span>
           </h1>
 
-          <p className="mt-2.5 text-[21px] font-semibold tracking-[-0.01em] text-[#283449] sm:text-[24px]">
+          <p
+            className="animate-fade-up mt-2.5 text-[20px] font-semibold tracking-[-0.01em] text-[#283449] sm:text-[23px]"
+            style={{ animationDelay: "200ms" }}
+          >
             {PROFILE.roleSubtitle}
           </p>
 
-          <p className="mt-4 max-w-[500px] text-[15.5px] leading-[1.68] text-[#4C586E] sm:text-[16px]">
+          <p
+            className="animate-fade-up mt-4 max-w-[520px] text-[15.5px] leading-[1.68] text-[#4C586E] sm:text-[16px]"
+            style={{ animationDelay: "280ms" }}
+          >
             {PROFILE.heroBio}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div
+            className="animate-fade-up mt-8 flex flex-wrap items-center gap-3.5"
+            style={{ animationDelay: "360ms" }}
+          >
             <a
               href="#projects"
-              className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#123B72] to-[#1A4E94] px-6 py-3 text-[14.5px] font-semibold text-white shadow-md shadow-[#123B72]/20 transition-all hover:brightness-110 active:scale-[0.98]"
+              className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#123B72] to-[#1A4E94] px-6 py-3 text-[14.5px] font-semibold text-white shadow-md shadow-[#123B72]/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-[#123B72]/30 hover:brightness-110 active:scale-[0.98]"
             >
-              <Folder className="h-4 w-4 fill-white/20" />
+              <Folder className="h-4 w-4 fill-white/20 transition-transform duration-200 group-hover:scale-110" />
               <span>View My Work</span>
             </a>
 
             <button
               type="button"
               onClick={onContactClick}
-              className="inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-slate-300 bg-white px-6 py-3 text-[14.5px] font-semibold text-[#1B263B] shadow-xs transition-all hover:border-[#1D76D2]/50 hover:bg-[#F5F9FF] active:scale-[0.98]"
+              className="group inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-slate-300 bg-white px-6 py-3 text-[14.5px] font-semibold text-[#1B263B] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#1D76D2]/50 hover:bg-[#F5F9FF] hover:shadow-sm active:scale-[0.98]"
             >
-              <Mail className="h-4 w-4 text-slate-600" />
+              <Mail className="h-4 w-4 text-slate-600 transition-colors group-hover:text-[#1D76D2]" />
               <span>Get In Touch</span>
             </button>
           </div>
@@ -70,14 +89,14 @@ export default function Hero({
 
         {/* Right portrait column */}
         <div className="relative flex items-end justify-center md:col-span-5 md:self-end">
-          <div className="relative flex h-[320px] w-[320px] items-end justify-center sm:h-[360px] sm:w-[360px]">
+          <div className="animate-portrait-in relative flex h-[320px] w-[320px] items-end justify-center sm:h-[360px] sm:w-[360px]">
             {/* Soft pale-blue circular backdrop */}
             <div
-              className="absolute bottom-3 h-[285px] w-[285px] rounded-full bg-gradient-to-br from-[#DCE9FC] via-[#E6F0FD] to-[#C8DDFB] sm:h-[315px] sm:w-[315px]"
+              className="animate-float-slow absolute bottom-3 h-[285px] w-[285px] rounded-full bg-gradient-to-br from-[#DCE9FC] via-[#E6F0FD] to-[#C8DDFB] sm:h-[315px] sm:w-[315px]"
               aria-hidden="true"
             />
 
-            {/* Thin diagonal orbital ring */}
+            {/* Animated orbital ring + twinkling sparkle star */}
             <svg
               viewBox="0 0 360 360"
               fill="none"
@@ -90,23 +109,23 @@ export default function Hero({
                 cy="195"
                 rx="172"
                 ry="88"
-                transform="rotate(-22 180 195)"
                 stroke="#7FB3F4"
                 strokeOpacity="0.45"
                 strokeWidth="1.25"
+                className="animate-orbit-breath"
               />
-              {/* 4-point blue sparkle star */}
               <path
                 d="M312 52L314.8 60.2L323 63L314.8 65.8L312 74L309.2 65.8L301 63L309.2 60.2L312 52Z"
                 fill="#559CF4"
+                className="animate-star-twinkle"
               />
             </svg>
 
-            {/* Cutout portrait */}
+            {/* User portrait */}
             <img
-              src={`${BASE_PATH}/images/alex-lee.png`}
-              alt="Portrait of Alex Lee"
-              className="relative z-10 h-[310px] w-auto object-contain object-bottom drop-shadow-[0_12px_24px_rgba(15,35,74,0.12)] sm:h-[348px]"
+              src={`${BASE_PATH}/images/portrait.png`}
+              alt={`Portrait of ${PROFILE.name}`}
+              className="relative z-10 h-[310px] w-auto object-contain object-bottom drop-shadow-[0_14px_26px_rgba(15,35,74,0.14)] transition-transform duration-500 hover:scale-[1.02] sm:h-[348px]"
             />
           </div>
         </div>

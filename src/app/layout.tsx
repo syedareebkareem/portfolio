@@ -10,9 +10,9 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Alex Lee | Computer Science Student & Aspiring Software Engineer",
+  title: "Syed Areeb Kareem | BSIT Student & AI / Software Developer",
   description:
-    "Portfolio of Alex Lee — Computer Science student at UC San Diego building AI, computer vision, and full-stack software solutions.",
+    "Portfolio of Syed Areeb Kareem — BSIT (7A) student at Bahria University (3.55 CGPA), working on DeepFake Detection FYP, Girah, and full-stack web solutions.",
 };
 
 export default function RootLayout({

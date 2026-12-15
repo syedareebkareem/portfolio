@@ -1,11 +1,12 @@
 export interface ProjectItem {
   id: string;
   title: string;
+  badge?: string;
   description: string;
   longDescription: string;
   highlights: string[];
   tags: string[];
-  icon: "shield" | "laptop" | "chart";
+  icon: "shield" | "crochet" | "laptop";
   githubUrl: string;
 }
 
@@ -27,74 +28,80 @@ export interface ExperienceItem {
   organization: string;
   period: string;
   description: string;
+  current?: boolean;
 }
 
 export const PROFILE = {
-  initials: "AL",
-  name: "Alex Lee",
-  badge: "Computer Science Student",
-  roleSubtitle: "Aspiring Software Engineer",
+  initials: "SAK",
+  name: "Syed Areeb Kareem",
+  badge: "BSIT 7A • Bahria University • 3.55 CGPA",
+  roleSubtitle: "AI & Full-Stack Software Developer",
   heroBio:
-    "I'm a CS student who loves building meaningful software, exploring new technologies, and turning ideas into real-world solutions.",
-  email: "alex.lee@ucsd.edu",
-  github: "https://github.com",
-  linkedin: "https://linkedin.com",
+    "I'm a BSIT 7th-semester student at Bahria University (3.55 CGPA), currently working on my Final Year Project in DeepFake Detection and building meaningful AI and web solutions.",
+  github: "https://github.com/syedareebkareem",
+  linkedin: "https://www.linkedin.com",
   education: {
-    degree: "B.Sc. in Computer Science",
-    school: "University of California, San Diego",
-    period: "Sep 2022 – Jun 2026 (Expected)",
-    bio: "I'm passionate about AI, computer vision, and building innovative solutions.",
+    degree: "B.S. in Information Technology (BSIT 7A)",
+    school: "Bahria University • 7th Semester",
+    cgpa: "CGPA: 3.55",
+    prior: [
+      { level: "A-Levels", school: "Roots Ivy" },
+      { level: "O-Levels", school: "Beaconhouse" },
+    ],
+    bio: "Passionate about deepfake detection, computer vision, and building clean, user-centered web applications.",
   },
 };
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: "deepfake-detector",
-    title: "DeepFake Detector",
+    id: "deepfake-detection-fyp",
+    title: "DeepFake Detection",
+    badge: "Final Year Project",
     description:
-      "A tool to detect deepfake videos using advanced deep learning techniques.",
+      "AI-powered deepfake video detection & forensic analysis system for my Final Year Project.",
     longDescription:
-      "An end-to-end forensic video analysis pipeline combining spatial frame-level artifact extraction with temporal consistency modeling to flag manipulated media with high confidence.",
+      "Final Year Project at Bahria University focused on detecting manipulated videos using spatial-temporal deep learning and forensic visual analysis.",
     highlights: [
-      "Frame-by-frame face alignment and artifact heatmaps using OpenCV & PyTorch",
-      "Temporal transformer aggregation across video sequences for robust generalization",
-      "Clean inference pipeline reporting calibrated authenticity scores",
+      "Frame-level facial artifact extraction and forensic analysis with PyTorch & OpenCV",
+      "Temporal consistency modeling designed for cross-dataset generalization",
+      "Automated confidence scoring pipeline built for real-world media verification",
     ],
     tags: ["Python", "PyTorch", "Computer Vision"],
     icon: "shield",
-    githubUrl: "https://github.com",
+    githubUrl: "https://github.com/syedareebkareem/deep-trace",
+  },
+  {
+    id: "girah-crochet",
+    title: "Girah",
+    badge: "Web Project",
+    description:
+      "A handcrafted crochet brand and e-commerce website featuring clean product browsing and warm UI.",
+    longDescription:
+      "Girah is a modern crochet storefront designed to showcase handmade artisan pieces with intuitive category filtering, product details, and smooth responsive shopping flows.",
+    highlights: [
+      "Warm, craft-focused product showcase and responsive storefront layout",
+      "Interactive product browsing with clean cards and smooth UI transitions",
+      "Built with modular React components and Tailwind CSS styling",
+    ],
+    tags: ["Next.js", "Tailwind CSS", "React"],
+    icon: "crochet",
+    githubUrl: "https://github.com/syedareebkareem",
   },
   {
     id: "portfolio-website",
     title: "Portfolio Website",
     description:
-      "A modern and minimal portfolio website built with clean UI and smooth UX.",
+      "A modern, animated personal portfolio built with Next.js, Tailwind CSS, and smooth motion.",
     longDescription:
-      "A responsive personal portfolio engineered with Next.js static export, Tailwind CSS utility design tokens, and subtle interactive components focused on readability and visual clarity.",
+      "A responsive single-page developer portfolio engineered with Next.js static export, Tailwind CSS, and IntersectionObserver scroll-reveal choreography.",
     highlights: [
-      "Designed with crisp typography, layered navy accents, and soft radial backdrops",
-      "Responsive 3-column project showcase, skill matrix, and experience timeline",
-      "Static export optimized for zero-latency global edge delivery",
+      "Clean hero composition with layered radial backdrops and subtle motion",
+      "Scroll-triggered reveals across projects, skills, education, and experience",
+      "Static export deployed seamlessly via GitHub Pages",
     ],
-    tags: ["Next.js", "Tailwind CSS", "React"],
+    tags: ["Next.js", "Tailwind CSS", "TypeScript"],
     icon: "laptop",
-    githubUrl: "https://github.com",
-  },
-  {
-    id: "studysync",
-    title: "StudySync",
-    description:
-      "An intelligent study platform with personalized learning tools.",
-    longDescription:
-      "A smart study assistant that analyzes quiz performance and pacing patterns to schedule spaced-repetition sessions and generate tailored review summaries.",
-    highlights: [
-      "Adaptive spaced-repetition engine backed by ML retention modeling",
-      "Interactive progress analytics tracking mastery across course topics",
-      "Automated study deck generation from lecture notes and syllabus milestones",
-    ],
-    tags: ["Python", "Machine Learning", "Data Science"],
-    icon: "chart",
-    githubUrl: "https://github.com",
+    githubUrl: "https://github.com/syedareebkareem/portfolio",
   },
 ];
 
@@ -111,17 +118,18 @@ export const SKILLS: SkillItem[] = [
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
-    role: "Software Engineering Intern",
-    organization: "TechCorp",
-    period: "Jun 2024 – Sep 2024",
+    role: "Final Year Project — DeepFake Detection",
+    organization: "Bahria University (BSIT 7A)",
+    period: "7th Semester • Ongoing",
     description:
-      "Built features and improved workflow using React and Node.js.",
+      "Researching and building an AI-powered deepfake video detection and forensic analysis system.",
+    current: true,
   },
   {
-    role: "Undergraduate Research Assistant",
-    organization: "UC San Diego",
-    period: "Jan 2024 – Jun 2024",
+    role: "Intern",
+    organization: "WWF",
+    period: "Internship",
     description:
-      "Worked on environmental data analysis and machine learning models.",
+      "Contributed to technology, data organization, and sustainability initiatives during my internship at WWF.",
   },
 ];

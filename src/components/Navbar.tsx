@@ -50,12 +50,12 @@ export default function Navbar({
       <div className="mx-auto flex h-[72px] max-w-[1140px] items-center justify-between px-5 sm:px-8">
         <a
           href="#home"
-          className="flex items-center gap-3 transition-opacity hover:opacity-85"
+          className="group flex items-center gap-3 transition-opacity hover:opacity-90"
           aria-label={`${PROFILE.name} Home`}
         >
-          <BrandLogo className="h-7 w-8" />
+          <BrandLogo className="h-7 w-11 transition-transform duration-300 group-hover:scale-105" />
           <span className="h-5 w-px bg-slate-300/90" aria-hidden="true" />
-          <span className="text-[17px] font-bold tracking-tight text-[#141F33]">
+          <span className="text-[16px] font-bold tracking-tight text-[#141F33] sm:text-[17px]">
             {PROFILE.name}
           </span>
         </a>
@@ -75,9 +75,11 @@ export default function Navbar({
                 }`}
               >
                 {link.label}
-                {isActive && (
-                  <span className="absolute right-0 -bottom-0.5 left-0 h-[2px] rounded-full bg-[#1D76D2]" />
-                )}
+                <span
+                  className={`absolute right-0 -bottom-0.5 left-0 h-[2px] rounded-full bg-[#1D76D2] transition-all duration-300 ${
+                    isActive ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
+                  }`}
+                />
               </a>
             );
           })}
@@ -85,10 +87,10 @@ export default function Navbar({
           <button
             type="button"
             onClick={onConnectClick}
-            className="ml-2 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0E2448] px-5 py-2.5 text-[14px] font-semibold text-white shadow-sm transition-all hover:bg-[#16366B] active:scale-[0.98]"
+            className="group ml-2 inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#0E2448] px-5 py-2.5 text-[14px] font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#16366B] hover:shadow-md active:scale-[0.98]"
           >
             <span>Let&apos;s Connect</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
           </button>
         </nav>
 
@@ -104,7 +106,7 @@ export default function Navbar({
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-slate-100 bg-white px-5 py-4 md:hidden">
+        <div className="animate-fade-up border-t border-slate-100 bg-white px-5 py-4 md:hidden">
           <div className="flex flex-col gap-3">
             {NAV_LINKS.map((link) => (
               <a
