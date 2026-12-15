@@ -1,6 +1,6 @@
 import React from "react";
 import { PROFILE } from "@/data/portfolio";
-import { GitHubIcon, LinkedInIcon, WhatsAppIcon } from "./Icons";
+import { GitHubIcon, GmailIcon, LinkedInIcon, WhatsAppIcon } from "./Icons";
 
 export default function Footer() {
   return (
@@ -10,13 +10,14 @@ export default function Footer() {
           © 2026 {PROFILE.name}. All rights reserved.
         </p>
 
-        <div className="flex items-center gap-5 text-slate-600">
+        <div className="flex items-center gap-5">
           <a
             href={PROFILE.github}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="transition-colors hover:text-[#1D76D2]"
+            title="GitHub"
+            className="text-[#181717] transition-transform duration-200 hover:-translate-y-0.5 hover:opacity-80"
           >
             <GitHubIcon className="h-5 w-5" />
           </a>
@@ -25,9 +26,18 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="transition-colors hover:text-[#1D76D2]"
+            title="LinkedIn"
+            className="transition-transform duration-200 hover:-translate-y-0.5 hover:opacity-85"
           >
             <LinkedInIcon className="h-5 w-5" />
+          </a>
+          <a
+            href={PROFILE.mailtoUrl}
+            aria-label={`Gmail (${PROFILE.email})`}
+            title={`Email ${PROFILE.email}`}
+            className="transition-transform duration-200 hover:-translate-y-0.5 hover:opacity-85"
+          >
+            <GmailIcon className="h-5 w-5" />
           </a>
           <a
             href={PROFILE.whatsappUrl}
@@ -35,7 +45,7 @@ export default function Footer() {
             rel="noopener noreferrer"
             aria-label={`WhatsApp ${PROFILE.whatsappNumber}`}
             title={`Chat on WhatsApp (${PROFILE.whatsappNumber})`}
-            className="transition-colors hover:text-[#16A34A]"
+            className="text-[#1FAD52] transition-transform duration-200 hover:-translate-y-0.5 hover:text-[#16A34A]"
           >
             <WhatsAppIcon className="h-5 w-5" />
           </a>

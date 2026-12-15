@@ -39,7 +39,10 @@ export const PROFILE = {
   heroBio:
     "I'm a BSIT 7th-semester student at Bahria University (3.55 CGPA), currently working on my Final Year Project in DeepFake Detection and building meaningful AI and web solutions.",
   github: "https://github.com/syedareebkareem",
-  linkedin: "https://www.linkedin.com",
+  linkedin: "https://www.linkedin.com/in/syed-areeb-kareem-581053456/",
+  email: "syedareebkareem@gmail.com",
+  mailtoUrl:
+    "mailto:syedareebkareem@gmail.com?subject=Connecting%20from%20your%20Portfolio",
   whatsappNumber: "03215725113",
   whatsappUrl:
     "https://wa.me/923215725113?text=Hi%20Syed%20Areeb%20Kareem%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect!",

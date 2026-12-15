@@ -107,12 +107,14 @@
   }
 
   .animate-star-twinkle {
-    transform-origin: 312px 63px;
+    transform-box: fill-box;
+    transform-origin: center;
     animation: starTwinkle 3.8s ease-in-out infinite;
   }
 
   .animate-orbit-breath {
-    transform-origin: 180px 195px;
+    transform-box: fill-box;
+    transform-origin: center;
     animation: orbitBreath 8s ease-in-out infinite;
   }
 

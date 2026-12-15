@@ -3,7 +3,7 @@
 import React from "react";
 import { Folder } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
-import { WhatsAppIcon } from "./Icons";
+import { GitHubIcon, GmailIcon, LinkedInIcon, WhatsAppIcon } from "./Icons";
 
 const BASE_PATH =
   process.env.NEXT_PUBLIC_BASE_PATH ??
@@ -26,9 +26,9 @@ export default function Hero() {
         aria-hidden="true"
       />
 
-      <div className="mx-auto grid max-w-[1140px] grid-cols-1 items-center gap-10 px-5 pt-10 pb-0 sm:px-8 md:grid-cols-12 md:pt-12">
+      <div className="mx-auto grid max-w-[1140px] grid-cols-1 items-center gap-8 px-5 py-10 sm:px-8 md:grid-cols-12 md:gap-10 md:py-14">
         {/* Left copy column with staggered entrance */}
-        <div className="pb-6 md:col-span-7 md:pb-14">
+        <div className="md:col-span-7">
           <div
             className="animate-fade-up inline-flex items-center gap-2 rounded-full bg-[#E5EFFC] px-4 py-1.5 text-[13px] font-semibold text-[#2A5CA6] sm:text-[13.5px]"
             style={{ animationDelay: "40ms" }}
@@ -62,7 +62,7 @@ export default function Hero() {
           </p>
 
           <div
-            className="animate-fade-up mt-8 flex flex-wrap items-center gap-3.5"
+            className="animate-fade-up mt-7 flex flex-wrap items-center gap-3.5"
             style={{ animationDelay: "360ms" }}
           >
             <a
@@ -83,14 +83,49 @@ export default function Hero() {
               <span>Get In Touch</span>
             </a>
           </div>
+
+          {/* Direct social & mail quick links */}
+          <div
+            className="animate-fade-up mt-5 flex items-center gap-3"
+            style={{ animationDelay: "430ms" }}
+          >
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub Profile"
+              title="GitHub"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-[#181717] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-sm"
+            >
+              <GitHubIcon className="h-5 w-5" />
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Profile"
+              title="LinkedIn"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0A66C2]/40 hover:shadow-sm"
+            >
+              <LinkedInIcon className="h-5 w-5" />
+            </a>
+            <a
+              href={PROFILE.mailtoUrl}
+              aria-label={`Send email to ${PROFILE.email}`}
+              title={`Email ${PROFILE.email}`}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#EA4335]/40 hover:shadow-sm"
+            >
+              <GmailIcon className="h-5 w-5" />
+            </a>
+          </div>
         </div>
 
-        {/* Right portrait column */}
-        <div className="relative flex items-end justify-center md:col-span-5 md:self-end">
-          <div className="animate-portrait-in relative flex h-[320px] w-[320px] items-end justify-center sm:h-[360px] sm:w-[360px]">
+        {/* Right portrait column — vertically centered & larger on mobile */}
+        <div className="relative flex items-center justify-center md:col-span-5 md:self-center">
+          <div className="animate-portrait-in relative flex aspect-square w-full max-w-[345px] items-center justify-center sm:max-w-[385px] lg:max-w-[405px]">
             {/* Soft pale-blue circular backdrop */}
             <div
-              className="animate-float-slow absolute bottom-3 h-[285px] w-[285px] rounded-full bg-gradient-to-br from-[#DCE9FC] via-[#E6F0FD] to-[#C8DDFB] sm:h-[315px] sm:w-[315px]"
+              className="animate-float-slow absolute h-[90%] w-[90%] rounded-full bg-gradient-to-br from-[#DCE9FC] via-[#E6F0FD] to-[#C8DDFB]"
               aria-hidden="true"
             />
 
@@ -104,7 +139,7 @@ export default function Hero() {
             >
               <ellipse
                 cx="180"
-                cy="195"
+                cy="185"
                 rx="172"
                 ry="88"
                 stroke="#7FB3F4"
@@ -113,18 +148,20 @@ export default function Hero() {
                 className="animate-orbit-breath"
               />
               <path
-                d="M312 52L314.8 60.2L323 63L314.8 65.8L312 74L309.2 65.8L301 63L309.2 60.2L312 52Z"
+                d="M312 44L314.8 52.2L323 55L314.8 57.8L312 66L309.2 57.8L301 55L309.2 52.2L312 44Z"
                 fill="#559CF4"
                 className="animate-star-twinkle"
               />
             </svg>
 
-            {/* User portrait */}
-            <img
-              src={`${BASE_PATH}/images/portrait.png`}
-              alt={`Portrait of ${PROFILE.name}`}
-              className="relative z-10 h-[310px] w-auto object-contain object-bottom drop-shadow-[0_14px_26px_rgba(15,35,74,0.14)] transition-transform duration-500 hover:scale-[1.02] sm:h-[348px]"
-            />
+            {/* Portrait clipped cleanly to circular lower edge while allowing head pop-out */}
+            <div className="relative z-10 flex h-[95%] w-[90%] items-end justify-center overflow-hidden rounded-b-full">
+              <img
+                src={`${BASE_PATH}/images/portrait.png`}
+                alt={`Portrait of ${PROFILE.name}`}
+                className="h-full w-auto object-contain object-bottom drop-shadow-[0_14px_26px_rgba(15,35,74,0.14)] transition-transform duration-500 hover:scale-[1.02]"
+              />
+            </div>
           </div>
         </div>
       </div>
